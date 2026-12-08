@@ -12,10 +12,10 @@ jobs:
       - name: Hostinger'a FTP ile gönder (sadece değişen dosyalar)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
+          server: 82.198.229.19
+          username: u918328930.pilmedya.com
           password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: ${{ secrets.FTP_DIR }}
+          server-dir: public_html/
           exclude: |
             **/.git*
             **/.git*/**
