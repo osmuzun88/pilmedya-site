@@ -186,6 +186,15 @@
 @media(max-width:900px){.hzh,.sm,.adsg{grid-template-columns:minmax(0,1fr);gap:22px}.sm{gap:44px}.drow{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dv:nth-child(even){transform:translateY(30px)}.pgr{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 @media(max-width:600px){.hz{padding-block:64px}.hz h2{font-size:clamp(46px,13vw,70px)}.hzh>p,.hzt>p:not(.eye),.adsg>div>p:not(.eye){font-size:17px}.phone{transform:none}.tags li{font-size:14px}.ki{width:62vw}}
 @media(prefers-reduced-motion:reduce){.pgrid{animation:none}}
+.adsv{position:relative;min-height:560px;display:flex;justify-content:center;align-items:center}
+.adph{position:relative;z-index:1;width:min(300px,74vw);aspect-ratio:9/18;border-radius:40px;border:9px solid #1d1830;background:#000;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 40px 100px #6326ed55;transform:rotate(3deg)}
+.adtop{display:flex;align-items:center;gap:10px;padding:14px 14px 10px;background:#000}.adtop img{width:30px;height:30px;border-radius:50%;background:#fff;object-fit:contain;padding:3px}.adtop b{display:block;font:700 14px Inter,sans-serif}.adtop small{font-size:11px;color:#aaa}.adtop i{margin-left:auto;font-style:normal;color:#aaa}
+.adph video{flex:1;min-height:0;width:100%;object-fit:cover;display:block}
+.adcta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:#111;font:600 13px Inter,sans-serif}.adcta b{background:var(--pis);color:#12081f;border-radius:8px;padding:9px 12px}
+.gcard{position:absolute;z-index:2;left:0;top:34px;width:min(300px,70vw);background:#fff;color:#202124;border-radius:16px;padding:16px 16px 14px;box-shadow:0 24px 60px #0008;transform:rotate(-4deg);font:14px/1.35 Inter,Arial,sans-serif}
+.gcard small{font-weight:700;font-size:12px}.gcard i{display:block;font-style:normal;color:#4d5156;font-size:12px;margin:2px 0 6px}.gcard b{display:block;color:#1a0dab;font-weight:500;font-size:17px;line-height:1.25}.gcard span{display:block;color:#4d5156;font-size:13px;margin-top:6px}
+.gcard em{display:flex;gap:8px;margin-top:10px;font-style:normal}.gcard u{text-decoration:none;border:1px solid #dadce0;border-radius:999px;padding:5px 12px;font-size:12px;color:#1a0dab}
+@media(max-width:900px){.adsv{min-height:600px;margin-top:20px}.gcard{left:-4px;top:auto;bottom:26px}}
 </style>
 <div class="cur" id="cur" aria-hidden="true"><span>İzle</span></div>
 <header class="top g" id="hdr">
@@ -261,7 +270,12 @@
   <p>Google Ads ve Meta (Instagram, Facebook) kampanyalarını kurar, her gün izleriz. Gösterime değil; aramaya, WhatsApp mesajına ve satışa bakarız.</p>
   <ol class="adl"><li><b>Google Ads</b><span>Seni arayan müşteriyi tam o an yakalar.</span></li><li><b>Meta reklamları</b><span>Doğru kitleyi bulur, çektiğimiz videoyu izletir.</span></li><li><b>Net rapor</b><span>Kaç kişi aradı, kaç mesaj geldi. Gerisi süs.</span></li></ol>
   <div class="more"><a class="btn p" href="https://wa.me/905550260311?text=Merhaba%2C%20Google%20/%20Meta%20reklamlar%C4%B1%20i%C3%A7in%20bilgi%20almak%20istiyorum.">Reklam için yaz</a></div></div>
-  <figure class="adsi"><img src="sv/reklam.webp" alt="Telefonda sponsorlu video reklam, arkada kampanya paneli" loading="lazy"></figure></div>
+  <div class="adsv" aria-hidden="true">
+   <div class="gcard"><small>Sponsorlu</small><i>pilmedya.com</i><b>Reklam filmi, Reels ve sosyal medya yönetimi</b><span>Çekimden reklama tek ekip. Hemen arayın, teklifinizi alın.</span><em><u>Ara</u><u>WhatsApp</u></em></div>
+   <div class="adph"><div class="adtop"><img src="favicon.png" alt=""><div><b>pilmedya</b><small>Sponsorlu</small></div><i>•••</i></div>
+    <video src="v/k29.mp4" poster="v/k29.jpg" muted loop playsinline preload="none"></video>
+    <div class="adcta"><span>Daha fazla bilgi al</span><b>Hemen ara</b></div></div>
+  </div></div>
 </section>
 
 <section class="contact g" id="iletisim">
