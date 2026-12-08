@@ -60,3 +60,11 @@ function vitrin(root){if(!root)return;
  show(0)}
 addEventListener('DOMContentLoaded',()=>vitrin($('vit')));
 ;(()=>{const b=document.querySelector('.bar');if(!b)return;const f=()=>b.classList.toggle('on',scrollY>innerHeight*.9);addEventListener('scroll',f,{passive:true});f()})();
+/* sinema modu: videoya/ikona dokununca öne gelir, arka karanlık, sesli oynar */
+;(()=>{let th;const R=document.documentElement;
+function close(){if(!th)return;const v=th.querySelector('video');v.pause();v.removeAttribute('src');v.load();th.classList.remove('on');R.classList.remove('thon')}
+function open(src,poster){if(!th){th=document.createElement('div');th.className='th';th.setAttribute('role','dialog');th.setAttribute('aria-label','Video');th.innerHTML='<button class="thx" type="button" aria-label="Kapat"></button><video playsinline></video>';document.body.append(th);
+ th.addEventListener('click',e=>{if(e.target.closest('.thx')||e.target===th){close();return}if(e.target.tagName=='VIDEO'){const v=e.target;v.paused?v.play():v.pause()}});
+ addEventListener('keydown',e=>{if(e.key=='Escape')close()})}
+ const v=th.querySelector('video');v.src=src;v.poster=poster||'';v.muted=false;th.classList.add('on');R.classList.add('thon');v.play().catch(()=>{})}
+addEventListener('click',e=>{const b=e.target.closest('.snd');const box=b?b.parentElement:e.target.closest('.fr');if(!box)return;const v=box.querySelector('video');if(!v)return;e.preventDefault();e.stopImmediatePropagation();open(v.currentSrc||v.getAttribute('src'),v.poster)},true)})();
