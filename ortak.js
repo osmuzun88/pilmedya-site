@@ -8,8 +8,9 @@ const watch=root=>(root||document).querySelectorAll('video:not([data-w])').forEa
 /* başlık + menü */
 (()=>{const h=$('hdr');const f=()=>h&&h.classList.toggle('s',scrollY>40);addEventListener('scroll',f,{passive:true});f();
  const m=$('menu'),o=$('mopen'),x=$('mclose');if(!m)return;
- const set=on=>{m.classList.toggle('on',on);m.setAttribute('aria-hidden',!on);o.setAttribute('aria-expanded',on);document.body.style.overflow=on?'hidden':'';if(on)x.focus();else o.focus()};
- o.onclick=()=>set(true);x.onclick=()=>set(false);addEventListener('keydown',e=>{if(e.key=='Escape'&&m.classList.contains('on'))set(false)})})();
+ const set=on=>{m.classList.toggle('on',on);document.documentElement.classList.toggle('mopen',on);m.setAttribute('aria-hidden',!on);o.setAttribute('aria-expanded',on);document.body.style.overflow=on?'hidden':'';if(!on)o.focus()};
+ o.onclick=()=>set(!m.classList.contains('on'));x.onclick=()=>set(false);m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+ const sm=m.querySelector('small');if(sm)sm.outerHTML='<div class="mfoot"><a class="mwa" href="https://wa.me/905550260311">WhatsApp</a><a class="mtel" href="tel:+905550260311">0555 026 03 11</a><a class="mig" href="https://www.instagram.com/pilmedya/" target="_blank" rel="noopener">Instagram ↗</a></div>';addEventListener('keydown',e=>{if(e.key=='Escape'&&m.classList.contains('on'))set(false)})})();
 /* imleç */
 const cu=$('cur');let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my,nx=0,ny=0;
 addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;nx=mx/innerWidth-.5;ny=my/innerHeight-.5;if(cu)cu.classList.toggle('big',!!e.target.closest('[data-v],.mon,.clip'))},{passive:true});
