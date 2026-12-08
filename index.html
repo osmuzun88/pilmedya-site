@@ -146,6 +146,7 @@
  .sv .n{font-size:80px}}
 @media(prefers-reduced-motion:reduce){.wall,.ht,.rail,.track,.card,.mk{transform:none!important}}
 
+@media(max-width:600px){#ring .stage3{perspective:620px}.rcap{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:12px}.rcap b{display:block;height:1.15em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:30px;text-align:center}.rcap .btn{justify-content:center;text-align:center}}
 </style>
 <div class="cur" id="cur" aria-hidden="true"><span>İzle</span></div>
 <header class="top g" id="hdr">
@@ -249,8 +250,8 @@ function drawGrid(s){curL=s=='Tümü'?ALL.slice(0,16):ALL.filter(c=>c[2]==s);gri
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));drawGrid(b.dataset.s)});
 cardsClick(grid,()=>curL);drawGrid('Tümü');
 /* marka kapak halkası */
-const RN=COVERS.length,re=$('ringE');let RW=innerWidth<600?140:innerWidth<1000?180:205;
-re.style.setProperty('--w',RW+'px');const RR=Math.round((RW+26)*RN/(2*Math.PI));
+const RN=COVERS.length,re=$('ringE');let RW=innerWidth<600?104:innerWidth<1000?180:205;
+re.style.setProperty('--w',RW+'px');const RR=Math.round((RW+(innerWidth<600?12:26))*RN/(2*Math.PI));
 re.innerHTML=COVERS.map((c,i)=>`<a href="https://www.instagram.com/pilmedya/" target="_blank" rel="noopener" style="transform:rotateY(${i*360/RN}deg) translateZ(${RR}px)"><img src="${c[0]}" alt="${c[1]} kapak görseli" loading="lazy"></a>`).join('');
 const ra=[...re.children];let rot=0,drag=0,dragging=false,dx0=0;
 let moved=0;re.parentElement.addEventListener('pointerdown',e=>{dragging=true;moved=0;dx0=e.clientX});addEventListener('pointerup',()=>dragging=false);
