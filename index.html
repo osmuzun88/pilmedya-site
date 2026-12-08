@@ -181,12 +181,7 @@
   <div class="tl" id="tl"><div id="tracks"></div><div class="ph" id="ph"></div><div class="tlcap"><span>Monitörde: <b id="now"></b></span><span>Gerçek müşteri, gerçek çekim</span></div></div>
 </div></div>
 
-<section class="g" id="isler">
-  <div class="head"><h2 class="d">Sektörünü seç</h2><p>150'den fazla memnun firma. Senin sektöründe neler çektik, izle.</p></div>
-  <div class="chips" id="chips" role="group" aria-label="Sektöre göre filtrele"></div>
-  <div class="grid" id="grid"></div>
-  <div class="more"><a class="btn p" href="/isler">Tüm çalışmalar</a><a class="btn" href="https://www.instagram.com/pilmedya/" target="_blank" rel="noopener">Yüzlercesi Instagram'da</a></div>
-</section>
+
 
 <div class="pin" id="ring"><div class="stick">
   <div class="rhead g"><p class="eye">@pilmedya</p><h2 class="d">Yüzlercesi<br><span>Instagram'da.</span></h2><p class="rsub">Sitede seçtiklerimiz var. Her hafta yeni çekim, tamamı Instagram hesabımızda.</p></div>
@@ -249,12 +244,7 @@ $('tracks').addEventListener('click',e=>{const b=e.target.closest('.clip');if(!b
 /* manifesto */
 const KEY=['izletiyoruz.'];$('man').innerHTML=$('man').textContent.split(' ').map(w=>`<span class="${KEY.includes(w)?'k':''}">${w} </span>`).join('');
 const words=[...$('man').children];
-/* işler */
-const chips=$('chips'),grid=$('grid'),tabs=['Tümü',...SECT];let curL=[];
-chips.innerHTML=tabs.map((s,i)=>`<button class="chip" aria-pressed="${i==0}" data-s="${s}">${s}<span>${s=='Tümü'?ALL.length:ALL.filter(c=>c[2]==s).length}</span></button>`).join('');
-function drawGrid(s){curL=s=='Tümü'?ALL.slice(0,16):ALL.filter(c=>c[2]==s);grid.innerHTML=curL.map(card).join('');watch(grid);tilt(grid)}
-chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));drawGrid(b.dataset.s)});
-cardsClick(grid,()=>curL);drawGrid('Tümü');
+
 /* marka kapak halkası */
 const RN=COVERS.length,re=$('ringE');let RW=innerWidth<600?104:innerWidth<1000?180:205;
 re.style.setProperty('--w',RW+'px');const RR=Math.round((RW+(innerWidth<600?12:26))*RN/(2*Math.PI));
