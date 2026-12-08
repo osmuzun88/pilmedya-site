@@ -1,0 +1,48 @@
+# Pil Medya statik site (2026-12)
+DirectoryIndex index.html
+Options -Indexes
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+# https + www'suz
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://pilmedya.com%{REQUEST_URI} [L,R=301]
+
+# eski WordPress adresleri
+RewriteRule ^index\.html$ / [L,R=301]
+RewriteRule ^video-works/?$ /isler [L,R=301]
+RewriteRule ^web-design-works/?$ /web-tasarim [L,R=301]
+RewriteRule ^(portfolio|portfolio-category)(/.*)?$ /isler [L,R=301]
+RewriteRule ^service(/.*)?$ /hizmetler [L,R=301]
+RewriteRule ^(event|blog|category|tag|author|feed|wp-admin|wp-content|wp-includes)(/.*)?$ / [L,R=301]
+RewriteRule ^(wp-login|xmlrpc|wp-cron)\.php$ / [L,R=301]
+
+# /sayfa.html -> /sayfa ve /sayfa/ -> /sayfa
+RewriteCond %{THE_REQUEST} \s/+([a-z0-9-]+)\.html[\s?] [NC]
+RewriteRule ^ /%1 [L,R=301]
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([a-z0-9-]+)/$ /$1 [L,R=301]
+# uzantısız adresleri .html'e bağla
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([a-z0-9-]+)$ /$1.html [L]
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+<FilesMatch "\.(woff2|webp|jpg|png|svg|mp4)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+<FilesMatch "\.(html)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>
+<IfModule mod_mime.c>
+AddType font/woff2 .woff2
+AddType image/webp .webp
+AddType video/mp4 .mp4
+</IfModule>

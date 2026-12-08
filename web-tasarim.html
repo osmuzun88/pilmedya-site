@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Web tasarım · Pil Medya</title>
+<meta name="description" content="Telefonda hızlı açılan, arama ve WhatsApp getiren web siteleri ve WooCommerce e-ticaret. 20'den fazla site yayında.">
+<link rel="canonical" href="https://pilmedya.com/web-tasarim">
+<meta name="theme-color" content="#0c0a14">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Pil Medya">
+<meta property="og:title" content="Web tasarım · Pil Medya"><meta property="og:description" content="Telefonda hızlı açılan, arama ve WhatsApp getiren web siteleri ve WooCommerce e-ticaret. 20'den fazla site yayında."><meta property="og:url" content="https://pilmedya.com/web-tasarim"><meta property="og:image" content="https://pilmedya.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/bsd-latin-832b15.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/inter-latin-567244.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="ortak.css">
+
+</head>
+<body>
+<style>
+
+.dstage{position:relative;height:clamp(360px,46vw,660px);margin-top:60px;perspective:1300px}
+.mk{position:absolute;border-radius:16px;overflow:hidden;box-shadow:0 40px 90px #000a;will-change:transform;margin:0;background:#fff}
+.mk img{display:block;width:100%;height:100%;object-fit:cover}
+.mk.a{left:0;top:10%;width:40%;aspect-ratio:4/3}
+.mk.b{left:30%;top:0;width:41%;aspect-ratio:4/3;z-index:2}
+.mk.c{right:0;top:16%;width:36%;aspect-ratio:4/3}
+.mk figcaption{position:absolute;left:12px;bottom:12px;background:#0c0a14d9;color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ft{border:1px solid var(--line);border-radius:16px;padding:28px;background:var(--bg2);position:relative;overflow:hidden}
+.ft::before{content:"";position:absolute;inset:auto -40% -60% auto;width:240px;height:240px;border-radius:50%;background:radial-gradient(var(--pur) 0,transparent 70%);opacity:0;transition:opacity .3s}
+.ft:hover::before{opacity:.7}
+.ft h3{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:34px;line-height:1.1;margin:0 0 12px;position:relative}
+.ft p{margin:0;color:#cfc8e8;position:relative}
+.ft b{display:block;color:var(--pis);font:700 13px Inter,sans-serif;letter-spacing:.12em;margin-bottom:22px;position:relative}
+.types{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-bottom:26px}
+.ty{border:1px solid #3a3352;border-radius:14px;padding:16px;text-align:left;background:transparent;color:var(--ink);font:inherit;cursor:pointer;transition:background .2s,border-color .2s}
+.ty strong{display:block;font-family:"Big Shoulders Display",sans-serif;font-size:44px;line-height:1;color:var(--pis)}
+.ty span{font-size:14px;line-height:1.35;display:block;margin-top:6px}
+.ty[aria-pressed=true]{background:var(--pur);border-color:var(--pur)}
+.ty[aria-pressed=true] strong{color:#fff}
+
+.wrow{display:grid;grid-template-columns:50px minmax(0,1fr) auto auto;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s,color .25s}
+.wrow em{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
+.wrow b{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:clamp(30px,3.6vw,56px);line-height:1.1;overflow-wrap:anywhere}
+.wrow span{color:var(--mute);font-size:15px;white-space:nowrap}
+.wrow i{font-style:normal;color:var(--pis);font-size:24px;transition:transform .25s}
+.wrow:hover{padding-left:18px;color:var(--pis)}
+.wrow:hover i{transform:translateX(6px) rotate(-45deg)}
+.wprev{position:fixed;left:0;top:0;z-index:30;width:340px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .2s;background:var(--pur);box-shadow:0 30px 70px #000b}
+.wprev.on{opacity:1}
+.wprev img{width:100%;height:100%;object-fit:cover;display:block}
+.wprev .fr{position:absolute;inset:0;display:flex;flex-direction:column}
+.wprev .fr i{display:flex;padding:12px;background:#0c0a14}
+.wprev .fr i::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--pis);box-shadow:16px 0 0 #fff6,32px 0 0 #fff3}
+.wprev .fr b{flex:1;display:grid;place-items:center;padding:20px;text-align:center;font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:34px;line-height:1.1;color:#fff;overflow-wrap:anywhere}
+.wprev .fr small{padding:0 20px 18px;color:var(--pis);font-weight:600;text-align:center}
+.woo{background:#100c1c;border-block:1px solid var(--line);overflow:hidden}
+.woo .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:50px 70px;align-items:center}
+.woo h2{font-size:clamp(52px,6.4vw,110px)}
+.woo h2 span{color:var(--pis)}
+.woo p:not(.eye){font-size:18px;color:#ddd8f0;margin:24px 0 20px;max-width:48ch}
+.wl{list-style:none;margin:0 0 30px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 20px}
+.wl li{padding-left:22px;position:relative;line-height:1.45}
+.wl li::before{content:"";position:absolute;left:0;top:11px;width:10px;height:2px;background:var(--pis)}
+.devs{position:relative;aspect-ratio:5/4;perspective:1200px}
+.lap{position:absolute;left:0;top:6%;width:80%;will-change:transform}
+.lap .scr{aspect-ratio:16/10;border:10px solid #1d1a25;border-bottom-width:12px;border-radius:14px 14px 0 0;overflow:hidden;background:#fff}
+.lap i{display:block;height:14px;margin:0 -7%;background:linear-gradient(#cfcdd6,#8d8a96);border-radius:0 0 14px 14px}
+.ph1,.ph2{position:absolute;width:26%;will-change:transform}
+.ph1{right:12%;bottom:0;z-index:2}.ph2{right:0;top:8%;z-index:1}
+.ph1 .scr,.ph2 .scr{aspect-ratio:9/19;border:7px solid #1d1a25;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 30px 60px #000a}
+.devs .scr img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;animation:pan 14s ease-in-out infinite alternate}
+.ph1 .scr img{animation-duration:11s}.ph2 .scr img{animation-duration:16s;animation-delay:-4s}
+@keyframes pan{0%,8%{object-position:top}92%,100%{object-position:bottom}}
+.wbadge{position:absolute;left:4%;bottom:6%;z-index:3;width:clamp(80px,9vw,124px);aspect-ratio:1;border-radius:50%;background:var(--pur);color:#fff;display:grid;place-items:center;font:900 clamp(28px,3vw,42px)/1 "Big Shoulders Display",sans-serif;box-shadow:0 20px 50px #6326ed80;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-6deg)}}
+.wfilm{padding-block:clamp(60px,8vw,120px)}
+.vwrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.3fr);gap:clamp(14px,2vw,28px);align-items:center}
+.vv{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 30px 70px #000a}
+.vv video{width:100%;height:100%;object-fit:cover;display:block}
+.vv:nth-child(2){transform:translateY(40px)}
+.vt p{color:var(--mute);max-width:40ch}
+.vt .d{font-size:clamp(42px,4.8vw,80px);line-height:1.04;margin:0 0 22px}
+@media(max-width:900px){.vwrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vt{grid-column:1/-1;order:-1}.vv:nth-child(2){transform:none}}
+.mail{margin-top:22px;color:var(--mute)}.mail a{color:var(--ink);font-weight:600}
+@media(max-width:1000px){.feat{grid-template-columns:1fr 1fr}.types{grid-template-columns:repeat(4,minmax(0,1fr))}.woo .in{grid-template-columns:minmax(0,1fr)}.wl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.dstage{height:auto;display:grid;gap:14px}.mk{position:relative;inset:auto!important;width:100%!important}.feat{grid-template-columns:minmax(0,1fr)}.wrow{grid-template-columns:34px minmax(0,1fr) auto}.wrow span{display:none}.wprev{display:none}.types{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.ty{flex:none;padding:10px 14px;display:flex;align-items:baseline;gap:8px}.ty strong{font-size:26px}.ty span{margin:0;white-space:nowrap}}
+
+</style>
+<div class="cur" id="cur" aria-hidden="true"><span>İzle</span></div>
+<header class="top g" id="hdr">
+  <a class="brand" href="/" aria-label="Pil Medya ana sayfa"><img src="logo.webp" alt="Pil Medya" width="247" height="215"></a>
+  <nav class="main" aria-label="Ana menü"><a href="/isler">İşler</a><a href="/hizmetler">Hizmetler</a><a href="/web-tasarim" aria-current=page>Web tasarım</a><a href="/hakkimizda">Hakkımızda</a><a href="/iletisim">İletişim</a><a class="btn p wa" href="https://wa.me/905550260311?text=Merhaba%2C%20web%20sitesi%20i%C3%A7in%20bilgi%20almak%20istiyorum.">WhatsApp</a><button class="btn mbtn" id="mopen" aria-expanded="false" aria-controls="menu">Menü</button></nav>
+</header>
+<div class="menu g" id="menu" aria-hidden="true"><button class="btn x" id="mclose">Kapat</button><a href="/">Ana sayfa</a><a href="/isler">İşler</a><a href="/hizmetler">Hizmetler</a><a href="/web-tasarim" aria-current=page>Web tasarım</a><a href="/hakkimizda">Hakkımızda</a><a href="/iletisim">İletişim</a><small>0555 026 03 11 · Bolu</small></div>
+<main>
+<div class="phero g"><p class="crumb"><a href="/">Ana sayfa</a> / Web tasarım</p>
+  <h1 class="d">Siteniz de<br><span>izletsin.</span></h1>
+  <p class="lead">Ziyaretçi sitene telefondan, birkaç saniyeliğine girer. O birkaç saniyede ne yaptığını görmeli ve tek dokunuşla seni arayabilmeli. Biz siteyi bunun için kuruyoruz.</p>
+  <div class="acts" style="margin-top:30px"><a class="btn p" href="https://wa.me/905550260311?text=Merhaba%2C%20web%20sitesi%20i%C3%A7in%20bilgi%20almak%20istiyorum.">Site için yaz</a><a class="btn" href="#siteler">Yayındaki siteler</a></div>
+  <div class="vit" id="vit" aria-label="Öne çıkan web siteleri"></div>
+</div>
+<section class="g">
+  <div class="head"><h2 class="d">Her sitede olanlar</h2><p>Şablon değil, işletmeye göre kurgu. Ama şu altısı her sitede standart.</p></div>
+  <div class="feat">
+    <div class="ft"><b>01</b><h3>Önce telefon</h3><p>Tasarıma telefondan başlıyoruz. Ziyaretçinin çoğu oradan geliyor.</p></div>
+    <div class="ft"><b>02</b><h3>Hızlı açılış</h3><p>Görseller ve videolar sıkıştırılmış, sayfa beklemeden açılıyor.</p></div>
+    <div class="ft"><b>03</b><h3>Tek dokunuşla arama</h3><p>Ara ve WhatsApp butonları her ekranda elinin altında.</p></div>
+    <div class="ft"><b>04</b><h3>Google'da bulunma</h3><p>Başlıklar, açıklamalar ve Google İşletme Profili bağlantısı baştan doğru kuruluyor.</p></div>
+    <div class="ft"><b>05</b><h3>Video sitede oynar</h3><p>Reels ve tanıtım filmlerin sitede de çalışıyor; sadece Instagram'da kalmıyor.</p></div>
+    <div class="ft"><b>06</b><h3>Kolay yönetim</h3><p>Menü, ürün ya da fiyat değişikliğini kendin yapabileceğin bir panel.</p></div>
+  </div>
+</section>
+<section class="g" id="siteler" style="padding-top:0">
+  <div class="head"><h2 class="d">Yayındaki siteler</h2><p>Türüne göre seç. Fareyi sitenin üstüne getir, sayfa aşağı kaysın; tıkla, canlı siteyi aç.</p></div>
+  <div class="types" id="types" role="group" aria-label="Site türüne göre filtrele"></div>
+  <div class="wlist" id="wlist"></div>
+
+</section>
+<section class="woo g"><div class="in">
+  <div class="devs" aria-hidden="true">
+    <div class="lap"><div class="scr"><img src="ss/ayseoztabag.webp" alt=""></div><i></i></div>
+    <div class="ph1"><div class="scr"><img src="ss/semrakiyakbutik.webp" alt=""></div></div>
+    <div class="ph2"><div class="scr"><img src="ss/mertmanti.webp" alt=""></div></div>
+    <b class="wbadge">Woo</b>
+  </div>
+  <div><p class="eye">WooCommerce altyapısı</p><h2 class="d">E-ticaret<br>sitesi de <span>kuruyoruz.</span></h2>
+  <p>Her işletme farklı, e-ticaret altyapısı da öyle olmalı. WooCommerce ile markana özel, hızlı ve kendin yönetebileceğin bir satış sistemi kuruyoruz. Ürün girişinden kargo ve ödeme ayarlarına kadar her şeyi planlıyor, satışa hazır teslim ediyoruz.</p>
+  <ul class="wl"><li>Ürün, kategori ve varyant kurulumu</li><li>Kredi kartı ve havale ile ödeme</li><li>Kargo ve stok ayarları</li><li>Telefonda rahat alışveriş</li></ul>
+  <div class="acts"><a class="btn p" href="https://wa.me/905550260311?text=Merhaba%2C%20e-ticaret%20sitesi%20i%C3%A7in%20bilgi%20almak%20istiyorum.">E-ticaret için yaz</a><a class="btn" href="https://ayseoztabag.com/" target="_blank" rel="noopener">Örnek: ayseoztabag.com</a></div></div>
+</div></section>
+<section class="g wfilm"><div class="vwrap">
+  <div class="vv"><video src="v/webtanitim.mp4" poster="v/webtanitim.jpg" muted loop playsinline preload="none"></video><button class="snd" type="button" aria-pressed="false">Sesi aç</button></div>
+  <div class="vv"><video src="v/webtanitim2.mp4" poster="v/webtanitim2.jpg" muted loop playsinline preload="none"></video><button class="snd" type="button" aria-pressed="false">Sesi aç</button></div>
+  <div class="vt"><p class="eye">Web tanıtım filmlerimiz</p><h2 class="d">Siteyi kuran ekip<br><span>videosunu da çeker.</span></h2><p>Ürünün, mekânın ya da ekibin sitede gerçek görüntüyle durur, stok fotoğrafla değil. Bu iki film de bizim web tasarım tanıtımımız.</p><p class="mail">Web projeleri için: <a href="mailto:web@pilmedya.com">web@pilmedya.com</a></p></div>
+</div></section>
+<section class="contact g" id="iletisim">
+  <h2 class="d">Sitene<br><span>başlayalım.</span></h2>
+  <div class="acts" style="margin-top:36px">
+    <span class="mag"><a class="btn p" href="https://wa.me/905550260311?text=Merhaba%2C%20web%20sitesi%20i%C3%A7in%20bilgi%20almak%20istiyorum.">WhatsApp'tan yaz</a></span>
+    <span class="mag"><a class="btn" href="tel:+905550260311">Ara: 0555 026 03 11</a></span>
+  </div>
+  <div class="cgrid">
+    <div><h4>Ofis</h4><p>Astra Konutları, Paşaköy Mah. 2261. Sk. B/19, 14200 Bolu Merkez</p><p style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&query=Pilmedya+Dijital+Reklam+Ajans%C4%B1+Bolu">Haritada aç</a></p></div>
+    <div><h4>Telefon</h4><p><a href="tel:+905550260311">0555 026 03 11</a></p></div>
+    <div><h4>E-posta</h4><p><a href="mailto:hello@pilmedya.com">hello@pilmedya.com</a></p></div>
+  </div>
+</section>
+</main>
+<footer class="g"><img src="logo.webp" alt="Pil Medya" width="247" height="215"><nav aria-label="Alt menü"><a href="/isler">İşler</a><a href="/hizmetler">Hizmetler</a><a href="/web-tasarim">Web tasarım</a><a href="/hakkimizda">Hakkımızda</a><a href="/iletisim">İletişim</a><a href="https://www.instagram.com/pilmedya/">Instagram</a><a href="https://www.youtube.com/@pilmedya">YouTube</a><a href="https://www.linkedin.com/company/pilmedia/">LinkedIn</a><a href="https://www.facebook.com/pilmedya.digitalagency/">Facebook</a></nav><div>© 2026 Pil Medya · <a href="/kvkk">KVKK ve çerezler</a></div></footer>
+<div class="bar"><a class="btn" href="tel:+905550260311">Ara</a><a class="btn p" href="https://wa.me/905550260311?text=Merhaba%2C%20web%20sitesi%20i%C3%A7in%20bilgi%20almak%20istiyorum.">WhatsApp</a></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Video"><button class="btn x" id="lbx">Kapat</button><button class="btn nv pv" id="lbp" aria-label="Önceki">←</button><video id="lbv" muted loop playsinline></video><button class="btn nv nx" id="lbn" aria-label="Sonraki">→</button><div class="t" id="lbt"></div><a class="btn p ig" href="https://www.instagram.com/pilmedya/" target="_blank" rel="noopener">Daha fazlası Instagram'da</a></div>
+<script src="veri.js"></script>
+<script src="ortak.js"></script>
+<script>
+{
+
+watch();
+const T=['Tümü',...new Set(SITES.map(s=>s[0]))];
+$('types').innerHTML=T.map((t,i)=>`<button class="ty" aria-pressed="${i==0}" data-t="${t}"><strong>${t=='Tümü'?SITES.length:SITES.filter(s=>s[0]==t).length}</strong><span>${t}</span></button>`).join('');
+function draw(t){const L=t=='Tümü'?SITES:SITES.filter(s=>s[0]==t);$('wlist').innerHTML=L.map(siteCard).join('');autoScroll($('wlist'))}
+$('types').addEventListener('click',e=>{const b=e.target.closest('.ty');if(!b)return;$('types').querySelectorAll('.ty').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.t)});draw('Tümü');
+let ly=scrollY,vel=0;
+
+
+const mks=[...document.querySelectorAll('.mk')],dv=[...document.querySelectorAll('.lap,.ph1,.ph2')];
+(function t(){const y=scrollY;vel=lerp(vel,y-ly,.12);ly=y;if(!RM){if(innerWidth>760){dv.forEach((m,i)=>{const d=[.6,-1,1.4][i];m.style.transform=`translate(${nx*d*24}px,${ny*d*18}px)`})}
+ }requestAnimationFrame(t)})();
+
+}
+</script>
+</body>
+</html>
