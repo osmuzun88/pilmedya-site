@@ -14,3 +14,9 @@
   Cache-Control: public, max-age=2592000
 /ss/*
   Cache-Control: public, max-age=2592000
+
+
+/sv/*
+  Cache-Control: public, max-age=2592000
+/ss/*
+  Cache-Control: public, max-age=2592000
