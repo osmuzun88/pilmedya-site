@@ -272,7 +272,7 @@ const MOB=innerWidth<760;function tick(){
  const y=scrollY;vel=lerp(vel,y-lastY,.12);lastY=y;
  if(!RM){
   const p=prog($('hero')),e=p*p*(3-2*p);
-  $('wall').style.transform=`translate(-50%,-50%) rotateX(${lerp(32,0,e)+ny*-6}deg) rotateZ(${lerp(-10,0,e)}deg) rotateY(${nx*8}deg) scale(${lerp(1,MOB?1.18:1.6,e)}) translate(${nx*-30}px,${lerp(0,MOB?-4:-10,e)}%)`;$('wall').style.opacity=1-clamp((p-.55)*1.6,0,.7);
+  $('wall').style.transform=`translate(-50%,-50%) rotateX(${lerp(MOB?18:32,0,e)+ny*-6}deg) rotateZ(${lerp(-10,0,e)}deg) rotateY(${nx*8}deg) scale(${lerp(MOB?1.45:1,MOB?1.6:1.6,e)}) translate(${nx*-30}px,${lerp(0,MOB?-4:-10,e)}%)`;$('wall').style.opacity=1-clamp((p-.55)*1.6,0,.7);
   $('ht').style.transform=`translateY(${-p*160}px) scale(${1-p*.15})`;$('ht').style.opacity=1-clamp((p-.35)*2.2,0,1);
   const rp=prog($('ring'));rot=lerp(rot,-rp*360*1.15+drag+nx*12,.12);re.style.transform=`translateZ(${-RR}px) rotateX(${-6+ny*6}deg) rotateY(${rot}deg)`;
   let best=0,bd=1e9;ra.forEach((a,i)=>{let ang=((i*360/RN+rot)%360+540)%360-180;const d=Math.abs(ang);if(d<bd){bd=d;best=i}a.style.filter=`brightness(${clamp(1.15-d/150,.35,1)})`});$('rname').textContent=COVERS[best][1];
