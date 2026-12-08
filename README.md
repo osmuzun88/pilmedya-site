@@ -8,3 +8,5 @@ Statik site. Cloudflare Pages bu repoya bağlı: `main` dalına her push 1 dakik
 - `_kaynak/`: ilk sürümü üreten build.py / pages.py (referans, yayına gitmez)
 
 
+
+Son yayın tetikleme: 2026-12-08
