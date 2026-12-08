@@ -59,3 +59,4 @@ function vitrin(root){if(!root)return;
   pos=lerp(pos,tgt,hov?.14:.06);if(Math.abs(pos-tgt)<.001)pos=tgt;set(pos);if(hov)prog();requestAnimationFrame(loop)})(performance.now());
  show(0)}
 addEventListener('DOMContentLoaded',()=>vitrin($('vit')));
+;(()=>{const b=document.querySelector('.bar');if(!b)return;const f=()=>b.classList.toggle('on',scrollY>innerHeight*.9);addEventListener('scroll',f,{passive:true});f()})();
