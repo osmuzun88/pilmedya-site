@@ -20,6 +20,7 @@
 .pin{position:relative}
 .stick{position:sticky;top:0;height:100svh;overflow:hidden}
 #hero{height:260svh}
+#hero .stick::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22svh;background:linear-gradient(#0c0a1400,var(--bg));pointer-events:none}
 #hero .stick{perspective:1100px;background:radial-gradient(120% 80% at 70% 20%,#2a1466 0,var(--bg) 60%)}
 .wall{position:absolute;left:50%;top:50%;width:150vw;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;transform-origin:50% 50%;will-change:transform}
 .col{display:flex;flex-direction:column;gap:14px}
@@ -136,6 +137,7 @@
  #ring .stick{padding-bottom:96px}
  .wrow{grid-template-columns:minmax(0,1fr) auto}.wrow span{display:none}.wprev{display:none}}
 @media(max-width:600px){
+ #hero{height:190svh}
  .wall{width:190vw;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.col{gap:8px}.col:nth-child(n+6){display:none}
  .veil{background:linear-gradient(0deg,#0c0a14f5 0,#0c0a14a0 45%,#0c0a1430 80%)}
  .ht h1{font-size:74px}.ht p{font-size:16px;margin:18px 0 24px}.hint{display:none}
@@ -265,11 +267,11 @@ watch();
 /* scroll motoru */
 const prog=el=>{const r=el.getBoundingClientRect(),len=el.offsetHeight-innerHeight;return clamp(-r.top/len,0,1)};
 let lastY=scrollY,vel=0,tx=0;const mks=[...document.querySelectorAll('.mk')],dv=[...document.querySelectorAll('.lap,.ph1,.ph2')];
-function tick(){
+const MOB=innerWidth<760;function tick(){
  const y=scrollY;vel=lerp(vel,y-lastY,.12);lastY=y;
  if(!RM){
   const p=prog($('hero')),e=p*p*(3-2*p);
-  $('wall').style.transform=`translate(-50%,-50%) rotateX(${lerp(32,0,e)+ny*-6}deg) rotateZ(${lerp(-10,0,e)}deg) rotateY(${nx*8}deg) scale(${lerp(1,1.9,e)}) translate(${nx*-30}px,${lerp(0,-12,e)}%)`;
+  $('wall').style.transform=`translate(-50%,-50%) rotateX(${lerp(32,0,e)+ny*-6}deg) rotateZ(${lerp(-10,0,e)}deg) rotateY(${nx*8}deg) scale(${lerp(1,MOB?1.18:1.6,e)}) translate(${nx*-30}px,${lerp(0,MOB?-4:-10,e)}%)`;$('wall').style.opacity=1-clamp((p-.55)*1.6,0,.7);
   $('ht').style.transform=`translateY(${-p*160}px) scale(${1-p*.15})`;$('ht').style.opacity=1-clamp((p-.35)*2.2,0,1);
   const rp=prog($('ring'));rot=lerp(rot,-rp*360*1.15+drag+nx*12,.12);re.style.transform=`translateZ(${-RR}px) rotateX(${-6+ny*6}deg) rotateY(${rot}deg)`;
   let best=0,bd=1e9;ra.forEach((a,i)=>{let ang=((i*360/RN+rot)%360+540)%360-180;const d=Math.abs(ang);if(d<bd){bd=d;best=i}a.style.filter=`brightness(${clamp(1.15-d/150,.35,1)})`});$('rname').textContent=COVERS[best][1];
