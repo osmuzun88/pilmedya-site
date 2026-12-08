@@ -53,7 +53,7 @@
 <main>
 <div class="phero g"><p class="crumb"><a href="/">Ana sayfa</a> / Çalışmalar</p>
   <h1 class="d">Tüm <span>çalışmalar.</span></h1><nav class="sek" aria-label="Çalışma türü"><a href="/isler" aria-current=page>Video</a><a href="/web-tasarim">Web siteleri</a></nav>
-  <p class="lead">Seçtiğimiz <span class="cnt" id="cnt"></span> iş, yedi başlık. Yüzlercesi <a href="https://www.instagram.com/pilmedya/" target="_blank" rel="noopener" style="color:var(--pis)">Instagram'da</a>.</p>
+  <p class="lead">Seçtiklerimiz burada. Yüzlercesi <a href="https://www.instagram.com/pilmedya/" target="_blank" rel="noopener" style="color:var(--pis)">Instagram'da</a>.</p>
   <div class="strip" id="strip"></div>
 </div>
 <section class="g" style="padding-top:20px">
@@ -92,10 +92,9 @@
 const YTL=[['aUDPtNSJrc8','Abant Pelit','Restoran'],['VKL1gvzkchg','Mobeva Kurulum','Üretim'],['5qQaJaP203o','Dent374 Tanıtım','Klinik'],['JoI2Tx4mLE0','Mobeva SS. 24','Ürün'],['lNzL1zaIlUw','Akademinik','Eğitim'],['ZRb8vVc91E8','Esanadolu','Kurumsal'],['wvpamyo9YdU','RoadSnail Camper','Turizm'],['ho6IkBahlJ8','Modelsan','Üretim']];
 $('ytg').innerHTML=YTL.map((y,i)=>`<button class="yt" type="button" data-id="${y[0]}" aria-label="${y[1]} filmini oynat"><span class="yf"><img src="yt/y${i+1}.webp" alt="${y[1]} tanıtım filmi kapağı" loading="lazy" width="800" height="533"><i aria-hidden="true"></i></span><small>${y[2]}</small><b>${y[1]}</b></button>`).join('');
 $('ytg').addEventListener('click',e=>{const b=e.target.closest('.yt');if(!b||b.classList.contains('on'))return;b.classList.add('on');b.querySelector('.yf').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0" title="${b.querySelector('b').textContent}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`});
-$('cnt').textContent=ALL.length;
 $('strip').innerHTML=[...COVERS,...COVERS].map(c=>`<a href="https://www.instagram.com/pilmedya/" target="_blank" rel="noopener" tabindex="-1"><img src="${c[0]}" alt="${c[1]}" loading="lazy"></a>`).join('');
 const chips=$('chips'),grid=$('grid'),tabs=['Tümü',...SECT];let curL=[];
-chips.innerHTML=tabs.map((s,i)=>`<button class="chip" aria-pressed="${i==0}" data-s="${s}">${s}<span>${s=='Tümü'?ALL.length:ALL.filter(c=>c[2]==s).length}</span></button>`).join('');
+chips.innerHTML=tabs.map((s,i)=>`<button class="chip" aria-pressed="${i==0}" data-s="${s}">${s}</button>`).join('');
 function drawGrid(s){curL=s=='Tümü'?ALL:ALL.filter(c=>c[2]==s);grid.innerHTML=curL.map(card).join('');watch(grid);tilt(grid)}
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));drawGrid(b.dataset.s)});
 cardsClick(grid,()=>curL);drawGrid('Tümü');
